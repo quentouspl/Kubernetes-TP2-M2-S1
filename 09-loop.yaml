@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: loop
+  namespace: intranet
+spec:
+  containers:
+    - name: loop
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - |
+          while true; do
+            r=$(wget -q -T 2 -O- http://api 2>/dev/null | grep Hostname)
+            echo "$(date +%T) ${r:-ERREUR}"
+            sleep 0.5
+          done

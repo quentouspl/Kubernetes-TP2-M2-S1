@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pinned-bad
+spec:
+  nodeName: noeud-inexistant
+  containers:
+    - name: nginx
+      image: nginx:1.27
